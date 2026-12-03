@@ -1,0 +1,1191 @@
+/* =========================================================
+   Visualization Styles
+   https://developer.mozilla.org/en-US/docs/Web/CSS
+   ========================================================= */
+
+
+/* =========================================================
+   SECTION 1 COUNTRY RANKINGS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1.1  Chart Container
+   --------------------------------------------------------- */
+
+#ranking-chart {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ranking-summary {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------
+   1.2  Chart Axes
+   --------------------------------------------------------- */
+
+.ranking-x-axis text,
+.ranking-y-axis text {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    fill: var(--text);
+}
+
+.ranking-x-axis path,
+.ranking-x-axis line {
+    stroke: var(--border);
+}
+
+.ranking-y-axis path {
+    display: none;
+}
+
+.ranking-axis-label {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--text);
+}
+
+/* ---------------------------------------------------------
+   1.3  Country Bars
+   --------------------------------------------------------- */
+
+.ranking-bar {
+    fill: var(--primary);
+    transition: fill 0.15s ease;
+}
+
+.ranking-bar:hover {
+    fill: var(--primary-dark);
+}
+
+/* ---------------------------------------------------------
+   1.4  Value Labels
+   --------------------------------------------------------- */
+
+.ranking-value {
+    font-size: 11px;
+    fill: var(--text);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   1.5  Responsive Adjustments
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .ranking-summary {
+        font-size: 13px;
+    }
+
+    .ranking-x-axis text,
+    .ranking-y-axis text,
+    .ranking-value {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   SECTION 2  SIMILAR SCORES RESULTS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   2.1  Results Summary
+   --------------------------------------------------------- */
+
+#similar-results {
+    margin-top: 24px;
+}
+
+#similar-results>.ranking-summary {
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    background: #edf4fa;
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    color: var(--primary-dark);
+    font-size: 14px;
+}
+
+.similar-results-summary {
+    margin: 16px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+    2.1.1  Methodology Note
+    --------------------------------------------------------- */
+
+.similar-methodology-note {
+    margin: 12px 0 20px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--border);
+    background: #f8fafc;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   2.2  Table Container
+   --------------------------------------------------------- */
+
+.similar-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+
+/* ---------------------------------------------------------
+   2.3  Table Structure
+   --------------------------------------------------------- */
+
+.similar-results-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.similar-results-table thead {
+    background: #edf1f5;
+}
+
+.similar-results-table th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--border);
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.similar-results-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------
+   2.4  Row Appearance
+   --------------------------------------------------------- */
+
+.similar-results-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.similar-results-table tbody tr:hover {
+    background: #eaf3fb;
+}
+
+.similar-results-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Country names */
+
+.similar-results-table td:first-child {
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+/* Right-align numeric columns */
+
+.similar-results-table th:nth-child(n+2),
+.similar-results-table td:nth-child(n+2) {
+    text-align: right;
+}
+
+/* Highlight average question differences */
+
+.similar-results-table td:nth-child(5) {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+
+/* ---------------------------------------------------------
+   2.5  Responsive Adjustments
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .similar-results-table {
+        font-size: 12px;
+    }
+
+    .similar-results-table th,
+    .similar-results-table td {
+        padding: 10px 12px;
+    }
+
+}
+
+
+/* =========================================================
+   SECTION 3  COUNTRY COMPARISON MODAL
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   3.1  Page and Overlay
+   --------------------------------------------------------- */
+
+body.comparison-modal-open {
+    overflow: hidden;
+}
+
+.comparison-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(20, 35, 55, 0.65);
+}
+
+/* Ensure the hidden attribute overrides display:flex. */
+.comparison-modal-overlay[hidden] {
+    display: none;
+}
+
+/* ---------------------------------------------------------
+   3.2  Modal Container
+   --------------------------------------------------------- */
+
+.comparison-modal-content {
+    display: flex;
+    flex-direction: column;
+    width: min(1100px, 100%);
+    max-height: 90vh;
+    background: var(--surface);
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* ---------------------------------------------------------
+   3.3  Modal Header
+   --------------------------------------------------------- */
+
+.comparison-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.comparison-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--primary-dark);
+}
+
+.comparison-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.comparison-modal-close:hover {
+    background: var(--background);
+    color: var(--text);
+}
+
+.comparison-modal-close:focus-visible {
+    outline: 2px solid var(--primary);
+}
+
+/* ---------------------------------------------------------
+   3.4  Modal Body
+   --------------------------------------------------------- */
+
+#comparison-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    min-height: 150px;
+}
+
+/* ---------------------------------------------------------
+   3.5  Responsive Layout
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .comparison-modal-overlay {
+        padding: 12px;
+    }
+
+    .comparison-modal-content {
+        max-height: 95vh;
+    }
+
+    .comparison-modal-header {
+        padding: 14px 16px;
+    }
+
+    .comparison-modal-header h2 {
+        font-size: 17px;
+    }
+
+    #comparison-modal-body {
+        padding: 16px;
+    }
+
+}
+
+
+/* =========================================================
+   SECTION 4  QUESTION-LEVEL COMPARISON CHART
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   4.1  Chart Container
+   --------------------------------------------------------- */
+
+.comparison-chart-container {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.comparison-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* ---------------------------------------------------------
+   4.2  Country Bars
+   --------------------------------------------------------- */
+
+/* Reference country: blue */
+.comparison-bar-reference {
+    fill: #3978b7;
+}
+
+/* Selected country: orange */
+.comparison-bar-selected {
+    fill: #e49a43;
+}
+
+
+.comparison-bar-reference,
+.comparison-bar-selected {
+    opacity: 0.9;
+}
+
+.comparison-bar-reference:hover,
+.comparison-bar-selected:hover {
+    opacity: 1;
+}
+
+/* ---------------------------------------------------------
+   4.3  Axes and Gridlines
+   --------------------------------------------------------- */
+
+.comparison-x-axis text,
+.comparison-y-axis text {
+    fill: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ---------------------------------------------------------
+    4.3.1  Largest Question Difference Label
+    --------------------------------------------------------- */
+
+/* Emphasize the question with the greatest difference */
+.comparison-y-axis .comparison-largest-question-label {
+    font-weight: 800;
+    fill: var(--text);
+    font-size: 15px;
+}
+
+/* ---------------------------------------------------------
+    4.3.2  Question Difference Column
+    --------------------------------------------------------- */
+
+/* Column heading above the difference values */
+.comparison-difference-heading {
+    fill: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Individual absolute difference values */
+.comparison-difference-label {
+    fill: var(--text-muted);
+    font-size: 13px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Emphasize the largest difference, including ties */
+.comparison-difference-largest {
+    fill: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+
+.comparison-x-axis .domain {
+    stroke: var(--border);
+}
+
+.comparison-x-axis .tick line {
+    stroke: var(--border);
+}
+
+.comparison-grid .domain {
+    display: none;
+}
+
+.comparison-grid .tick line {
+    stroke: #e5eaf0;
+    stroke-dasharray: 3 3;
+}
+
+/* ---------------------------------------------------------
+   4.4 Comparison Summary
+   --------------------------------------------------------- */
+
+.comparison-trait-label {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.comparison-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.comparison-summary p {
+    margin: 0;
+    padding: 12px 14px;
+    background: #f3f6f9;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   4.5 Responsive Layout
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    .comparison-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-chart-container {
+        padding: 6px;
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   4.4.1  Country Comparison Legend
+   --------------------------------------------------------- */
+
+.comparison-chart-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    padding: 8px 12px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+.comparison-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.comparison-legend-color {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   4.6 Questionnaire Reference
+   --------------------------------------------------------- */
+
+.comparison-question-reference {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.comparison-question-reference h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.comparison-question-note {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Question list */
+
+.comparison-question-list {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   4.6.1  Individual Question Rows
+   --------------------------------------------------------- */
+
+.comparison-question-entry {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.comparison-question-entry:nth-child(even) {
+    background: #f8fafc;
+}
+
+.comparison-question-entry:last-child {
+    border-bottom: none;
+}
+
+/* ---------------------------------------------------------
+   4.6.2  Question Code and Indicator
+   --------------------------------------------------------- */
+
+.comparison-question-entry dt {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   4.6.3  Question Wording
+   --------------------------------------------------------- */
+
+.comparison-question-entry dd {
+    margin: 0;
+    min-width: 0;
+    color: var(--text);
+}
+
+/* ---------------------------------------------------------
+   4.7  Reverse-Keyed Question Indicator
+   --------------------------------------------------------- */
+
+.comparison-reverse-indicator {
+    display: inline-block;
+    padding: 2px 5px;
+    border: 1px solid #d6c7a7;
+    border-radius: 3px;
+    background: #faf3e4;
+    color: #795a20;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   SECTION 5  WORLD MAP VISUALIZATION
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   5.1  Map Container
+   --------------------------------------------------------- */
+
+#map-view {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------
+   5.2  Geographic Map
+   --------------------------------------------------------- */
+
+.world-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Individual country boundaries */
+.world-map-country {
+    stroke: #ffffff;
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+
+/* ---------------------------------------------------------
+   5.3  Country Hover Feedback
+   --------------------------------------------------------- */
+
+/* Indicate countries that have an available profile */
+.world-map-country-selectable {
+    cursor: pointer;
+}
+
+/* Feedback when hovering over an eligible country */
+.world-map-country-selectable:hover {
+    filter: brightness(0.85);
+}
+
+.world-map-country-selectable {
+    transition: filter 0.12s ease;
+}
+
+/* ---------------------------------------------------------
+   5.4  Map Navigation Controls
+   --------------------------------------------------------- */
+
+/* Keep zoom buttons together within their control group */
+.world-map-zoom-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Position the group label above the buttons */
+.world-map-zoom-controls label {
+    flex-basis: 100%;
+}
+
+/* Shared styling for all navigation buttons */
+.world-map-zoom-button {
+    min-width: 36px;
+    height: 36px;
+    padding: 6px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background-color: var(--surface);
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+/* Visual feedback when hovering over a button */
+.world-map-zoom-button:hover {
+    background-color: var(--background);
+}
+
+/* Visible keyboard focus */
+.world-map-zoom-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Provide feedback while a button is pressed */
+.world-map-zoom-button:active {
+    transform: translateY(1px);
+}
+
+/* ---------------------------------------------------------
+   5.5  Country Personality Profile Modal
+   --------------------------------------------------------- */
+
+/* Modal container */
+.world-map-modal {
+    width: min(90vw, 560px);
+    max-height: 85vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background-color: var(--surface);
+    color: var(--text);
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* Dim the map while the modal is open */
+.world-map-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+/* Header containing the country name and close button */
+.world-map-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.world-map-modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+/* Close button */
+#world-map-modal-close {
+    flex-shrink: 0;
+    padding: 2px 8px;
+
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-muted);
+
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#world-map-modal-close:hover {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+#world-map-modal-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Respondent count */
+.world-map-profile-respondents {
+    margin: 0 0 24px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Container for the five trait rows */
+.world-map-profile-traits {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Trait label and numeric score */
+.world-map-profile-trait-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 7px;
+
+    font-size: 14px;
+}
+
+.world-map-profile-score {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Background track for each trait */
+.world-map-profile-track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 6px;
+    background-color: var(--background);
+}
+
+/* Filled portion representing the score */
+.world-map-profile-bar {
+    height: 100%;
+    border-radius: 6px;
+    background-color: #397bb7;
+}
+
+/* Methodology note 
+.world-map-profile-note {
+    margin: 26px 0 0;
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+} */
+
+/* Small screens */
+@media (max-width: 600px) {
+    .world-map-modal {
+        width: 94vw;
+        padding: 18px;
+    }
+
+    .world-map-modal-header h2 {
+        font-size: 19px;
+    }
+}
+
+/* =========================================================
+   SECTION 6  Question Variability
+   ========================================================= */
+/* ---------------------------------------------------------
+   Standard Deviation Bars
+   --------------------------------------------------------- */
+/* Standard deviation column */
+.variability-table td.variability-deviation-cell {
+    display: table-cell;
+    min-width: 220px;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Horizontal bar */
+.variability-bar-container {
+    display: inline-block;
+    vertical-align: middle;
+    width: 160px;
+    height: 12px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+/* Numeric value beside the bar */
+.variability-deviation-value {
+    display: inline-block;
+    vertical-align: middle;
+    min-width: 45px;
+    font-size: 0.85rem;
+    color: #555;
+    font-variant-numeric: tabular-nums;
+}
+
+.variability-bar {
+    height: 100%;
+    background-color: #4e79a7;
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   Question Variability  Table Layout
+   ========================================================= */
+.variability-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* Stack the label above the dropdown. */
+.variability-controls label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.variability-controls select {
+    min-width: 180px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.variability-controls select:hover {
+    border-color: var(--primary);
+}
+
+.variability-controls select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+@media (max-width: 600px) {
+    .variability-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .variability-controls select {
+        width: 100%;
+    }
+}
+
+
+.variability-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.variability-table th {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid #ccc;
+    background-color: #f4f6f8;
+}
+
+.variability-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.variability-table tbody tr:hover {
+    background-color: #f0f5fa;
+}
+
+.variability-question-cell {
+    min-width: 220px;
+}
+
+.variability-question-text {
+    margin-top: 4px;
+    color: #666;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.variability-table th:nth-child(2),
+.variability-table td:nth-child(2) {
+    text-align: left;
+}
+
+.variability-table th:nth-child(3),
+.variability-table td:nth-child(3) {
+    text-align: left;
+}
+
+.variability-table th:nth-child(4),
+.variability-table td:nth-child(4) {
+    text-align: left;
+}
+
+/* =========================================================
+   Question Variability — Scrollable Modal
+   ========================================================= */
+
+/* content spacing in modal body */
+#question-variability-modal .question-variability-modal-body {
+    padding: 24px;
+    color: var(--text);
+}
+
+/* Limit the modal height and allow internal scrolling. */
+#question-variability-modal .comparison-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Keep the title and close button visible. */
+#question-variability-modal .comparison-modal-header {
+    flex-shrink: 0;
+}
+
+/* Scroll only the content below the header. */
+#question-variability-modal .question-variability-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px;
+    color: var(--text);
+}
+
+/* Keep charts within the available modal width. */
+#question-variability-modal svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Add separation between the two charts. */
+.variability-distribution-section,
+.variability-ranking-section {
+    margin-top: 24px;
+    margin-bottom: 28px;
+}
+
+/* =========================================================
+   SECTION 7  CLUSTERING MAP
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   7.1  Type Description Panel
+   --------------------------------------------------------- */
+
+.cluster-type-panel {
+    max-width: 1100px;
+    margin: 16px auto 0;
+    padding: 16px 20px;
+
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.cluster-type-hint {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.cluster-type-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.cluster-type-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+}
+
+.cluster-type-summary {
+    margin: 0 0 12px;
+}
+
+/* ---------------------------------------------------------
+   7.2  Distinctive Questions
+   --------------------------------------------------------- */
+
+.cluster-type-questions {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+/* Trait | question | difference; wraps on narrow screens */
+.cluster-type-question {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    gap: 4px 16px;
+    padding: 7px 0;
+    border-top: 1px solid var(--border);
+}
+
+.cluster-type-question-trait {
+    font-weight: 600;
+}
+
+.cluster-type-question-diff {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cluster-type-more {
+    color: #2f6f9f;
+}
+
+.cluster-type-less {
+    color: #a5462a;
+}
+
+.cluster-type-reach {
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+.cluster-type-note {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .cluster-type-question {
+        grid-template-columns: 1fr;
+    }
+}

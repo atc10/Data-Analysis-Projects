@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Big Five Personality Explorer</title>
+
+    <!-- Application layout and shared styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Visualization-specific styles -->
+    <link rel="stylesheet" href="css/chart.css">
+
+    <script src="js/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>Big Five Personality Explorer</h1>
+        <p>
+            Exploring personality traits and questionnaire
+            response patterns across countries
+        </p>
+    </header>
+
+    <nav class="tab-navigation" aria-label="Visualization views">
+        <button class="tab-button active"
+                data-tab="map"
+                type="button">
+            World Map
+        </button>
+
+        <button class="tab-button"
+                data-tab="rankings"
+                type="button">
+            Country Rankings
+        </button>
+
+        <button class="tab-button"
+                data-tab="similar"
+                type="button">
+            Similar Scores
+        </button>
+        <button class="tab-button"
+                data-tab="variability"
+                type="button">
+            Question Variability
+        </button>
+
+        <button class="tab-button"
+                data-tab="clustering"
+                type="button">
+            Clustering
+        </button>
+    </nav>
+
+    <main class="app-content">
+
+        <!-- World Map -->
+        <section id="tab-map" class="tab-panel active">
+            <h2>World Personality Map</h2>
+            <div id="map-view"></div>
+        </section>
+
+        <!-- Country Rankings -->
+        <section id="tab-rankings" class="tab-panel" hidden>
+            <h2>Country Trait Rankings</h2>
+            <div id="rankings-view"></div>
+        </section>
+
+        <!-- Similar Scores -->
+        <section id="tab-similar" class="tab-panel" hidden>
+            <h2>Similar Scores, Different Answers</h2>
+            <div id="similar-view"></div>
+        </section>
+
+        <!-- Question Variability -->
+        <section id="tab-variability" class="tab-panel" hidden>
+            <h2>Question Variability Across Countries</h2>
+            <div id="variability-view"></div>
+        </section>
+
+        <!-- Clustering -->
+        <section id="tab-clustering" class="tab-panel" hidden>
+            <h2>Personality Clustering</h2>
+            <div id="clustering-view"></div>
+        </section>
+
+    </main>
+
+    <div id="tooltip"></div>
+
+    
+    <!-- World Map country personality profile modal -->
+    <dialog id="world-map-modal"
+            class="world-map-modal"
+            aria-labelledby="world-map-modal-heading">
+
+        <div class="world-map-modal-header">
+            <h2 id="world-map-modal-heading">
+                Country Personality Profile
+            </h2>
+
+            <button type="button"
+                    id="world-map-modal-close"
+                    aria-label="Close country profile">
+                &times;
+            </button>
+        </div>
+
+        <div id="world-map-modal-content">
+            <!-- Selected country scores will appear here -->
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+     APPLICATION JAVASCRIPT MODULES
+     Load shared data before application initialization.
+     ===================================================== -->
+
+    <script src="js/data.js"></script>
+    <script src="js/country-rankings.js"></script>
+    <script src="js/similar-scores.js"></script>
+    <script src="js/question-variability-modal.js"></script>
+    <script src="js/question-variability.js"></script>
+    <script src="js/comparison-modal.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/map-modal.js"></script>
+    <script src="js/clustering-map.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

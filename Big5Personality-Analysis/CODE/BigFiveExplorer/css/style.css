@@ -1,0 +1,226 @@
+/* =========================================================
+   Big Five Personality Explorer
+   Application Layout and Navigation
+   ========================================================= */
+
+:root {
+    --primary: #356b9b;
+    --primary-dark: #254d72;
+    --background: #f5f7fa;
+    --surface: #ffffff;
+    --text: #253244;
+    --text-muted: #637083;
+    --border: #dce2e9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+
+/* Application header */
+
+.app-header {
+    padding: 24px 32px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.app-header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    color: var(--primary-dark);
+}
+
+.app-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* Tab navigation */
+
+.tab-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 20px 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.tab-button {
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+}
+
+.tab-button:hover {
+    background: var(--background);
+    color: var(--primary);
+}
+
+.tab-button.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.tab-button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+/* Main content */
+
+.app-content {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+.tab-panel h2 {
+    margin: 0 0 20px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* Shared visualization containers */
+
+#map-view,
+#rankings-view,
+#similar-view,
+#variability-view,
+#clustering-view {
+    min-height: 450px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* Shared tooltip */
+
+#tooltip {
+    position: absolute;
+    visibility: hidden;
+    z-index: 1000;
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .tab-navigation {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .tab-button {
+        flex-shrink: 0;
+        padding: 12px 14px;
+    }
+
+    .app-content {
+        padding: 16px;
+    }
+
+    .app-header h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* =========================================================
+   COUNTRY RANKINGS  USER INTERFACE CONTROLS
+   ========================================================= */
+
+/* Layout for the ranking filter controls */
+
+.ranking-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* Individual control groups */
+
+.ranking-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 180px;
+}
+
+/* Control labels */
+
+.ranking-control-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Dropdown selectors */
+
+.ranking-control-group select {
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.ranking-control-group select:hover {
+    border-color: var(--primary);
+}
+
+.ranking-control-group select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+
+    .ranking-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ranking-control-group {
+        width: 100%;
+    }
+
+}

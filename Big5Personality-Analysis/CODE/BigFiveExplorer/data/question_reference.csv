@@ -1,0 +1,51 @@
+﻿question_code,trait_code,trait_name,question_num,question_text,is_reverse,display_order
+AGR1,AGR,Agreeableness,1,I feel little concern for others.,True,1
+CSN1,CSN,Conscientiousness,1,I am always prepared.,False,1
+EST1,EST,Emotional Stability,1,I get stressed out easily.,True,1
+EXT1,EXT,Extraversion,1,I am the life of the party.,False,1
+OPN1,OPN,Openness,1,I have a rich vocabulary.,False,1
+AGR2,AGR,Agreeableness,2,I am interested in people.,False,2
+CSN2,CSN,Conscientiousness,2,I leave my belongings around.,True,2
+EST2,EST,Emotional Stability,2,I am relaxed most of the time.,False,2
+EXT2,EXT,Extraversion,2,I don't talk a lot.,True,2
+OPN2,OPN,Openness,2,I have difficulty understanding abstract ideas.,True,2
+AGR3,AGR,Agreeableness,3,I insult people.,True,3
+CSN3,CSN,Conscientiousness,3,I pay attention to details.,False,3
+EST3,EST,Emotional Stability,3,I worry about things.,True,3
+EXT3,EXT,Extraversion,3,I feel comfortable around people.,False,3
+OPN3,OPN,Openness,3,I have a vivid imagination.,False,3
+AGR4,AGR,Agreeableness,4,I sympathize with others' feelings.,False,4
+CSN4,CSN,Conscientiousness,4,I make a mess of things.,True,4
+EST4,EST,Emotional Stability,4,I seldom feel blue.,False,4
+EXT4,EXT,Extraversion,4,I keep in the background.,True,4
+OPN4,OPN,Openness,4,I am not interested in abstract ideas.,True,4
+AGR5,AGR,Agreeableness,5,I am not interested in other people's problems.,True,5
+CSN5,CSN,Conscientiousness,5,I get chores done right away.,False,5
+EST5,EST,Emotional Stability,5,I am easily disturbed.,True,5
+EXT5,EXT,Extraversion,5,I start conversations.,False,5
+OPN5,OPN,Openness,5,I have excellent ideas.,False,5
+AGR6,AGR,Agreeableness,6,I have a soft heart.,False,6
+CSN6,CSN,Conscientiousness,6,I often forget to put things back in their proper place.,True,6
+EST6,EST,Emotional Stability,6,I get upset easily.,True,6
+EXT6,EXT,Extraversion,6,I have little to say.,True,6
+OPN6,OPN,Openness,6,I do not have a good imagination.,True,6
+AGR7,AGR,Agreeableness,7,I am not really interested in others.,True,7
+CSN7,CSN,Conscientiousness,7,I like order.,False,7
+EST7,EST,Emotional Stability,7,I change my mood a lot.,True,7
+EXT7,EXT,Extraversion,7,I talk to a lot of different people at parties.,False,7
+OPN7,OPN,Openness,7,I am quick to understand things.,False,7
+AGR8,AGR,Agreeableness,8,I take time out for others.,False,8
+CSN8,CSN,Conscientiousness,8,I shirk my duties.,True,8
+EST8,EST,Emotional Stability,8,I have frequent mood swings.,True,8
+EXT8,EXT,Extraversion,8,I don't like to draw attention to myself.,True,8
+OPN8,OPN,Openness,8,I use difficult words.,False,8
+AGR9,AGR,Agreeableness,9,I feel others' emotions.,False,9
+CSN9,CSN,Conscientiousness,9,I follow a schedule.,False,9
+EST9,EST,Emotional Stability,9,I get irritated easily.,True,9
+EXT9,EXT,Extraversion,9,I don't mind being the center of attention.,False,9
+OPN9,OPN,Openness,9,I spend time reflecting on things.,False,9
+AGR10,AGR,Agreeableness,10,I make people feel at ease.,False,10
+CSN10,CSN,Conscientiousness,10,I am exacting in my work.,False,10
+EST10,EST,Emotional Stability,10,I often feel blue.,True,10
+EXT10,EXT,Extraversion,10,I am quiet around strangers.,True,10
+OPN10,OPN,Openness,10,I am full of ideas.,False,10
